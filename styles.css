@@ -1,0 +1,226 @@
+:root {
+    --bg: black;
+    --bg1: rgba(20, 20, 20, 0.65);
+    --bg2: rgb(50, 50, 50);
+    --text: white;
+    --accent: pink;
+    --font-size: 1rem;
+    --pad: 1.4rem;
+}
+.theme-dark-cyan {
+    --bg: black;
+    --bg1: rgba(20, 20, 20, 0.65);
+    --bg2: rgb(50, 50, 50);
+    --text: white;
+    --accent: cyan;
+}
+.theme-dark-purple {
+    --bg: black;
+    --bg1: rgba(20, 20, 20, 0.65);
+    --bg2: rgb(50, 50, 50);
+    --text: white;
+    --accent: purple;
+}
+.theme-dark-beige {
+    --bg: black;
+    --bg1: rgba(20, 20, 20, 0.65);
+    --bg2: rgb(50, 50, 50);
+    --text: white;
+    --accent: burlywood;
+}
+.theme-light-gray {
+    --bg: white;
+    --bg1: rgba(177, 177, 177, 0.65);
+    --bg2: rgb(116, 116, 116);
+    --text: black;
+    --accent: rgb(54, 54, 54);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    color: var(--text);
+    font-size: var(--font-size);
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    transition: background-color 0.3s ease, color 0.3s ease, border 0.3s ease, box-shadow 0.3s ease, text-shadow 0.3s ease;
+}
+.row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+.column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+
+    background-image: url(/assets/starry-sunset.webp);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    background-color: var(--bg);
+    padding: 1rem;
+    overflow-x: hidden;
+    overflow-y: scroll;
+
+    align-items: flex-start;
+    z-index: -1;
+
+    scrollbar-width: thin;
+}
+a {
+    text-decoration: none;
+    color: var(--text);
+}
+select {
+    width: 100%;
+    background-color: var(--bg);
+    color: var(--accent);
+    border-color: var(--text);
+    box-shadow: 0 0 4px var(--text);
+}
+/* ideas: template for overlay elements,
+ store font-size in a variable
+  like before para responsive, pati padding and stuff. */
+
+.container {
+    height: fit-content;
+    width: 80%;
+}
+header, nav {
+    width: 100%;
+}
+header {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif ;
+    font-size: calc(var(--font-size) + 5rem);
+    background-image: linear-gradient(to top, var(--bg), var(--accent), var(--text));
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent);
+}
+nav {
+    padding: 6px;
+}
+.nav-btn {
+    padding: 8px 12px;
+    flex-grow: 1;
+    background-color: var(--bg2);
+    text-align: center;
+    border: 3px solid var(--bg);
+}
+.nav-btn:hover {
+    background-color: var(--bg1);
+    border: 3px solid var(--text);
+}
+.pages {
+    width: 100%;
+    align-items: flex-start;
+    gap: 1rem;
+}
+.left-page, .right-page {
+    width: 20%;
+    gap: 1rem;
+}
+.main-page {
+    width: 60%;
+    gap: 1rem;
+}
+.box {
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: var(--pad);
+    background-color: var(--bg1);
+    width: 100%;
+    box-shadow: 0 0 8px var(--accent);
+}
+.buttons > .row {
+    justify-content: space-between;
+    gap: 8px;
+    overflow-x: scroll;
+    scrollbar-width: none;
+    width: 100%;
+}
+.buttons > h1 {
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+.button {
+    padding: 10px 15px;
+    border-radius: 6px;
+    background-color: var(--accent);
+    border: 2px solid var(--accent);
+    color: var(--bg);
+}
+.button:hover {
+    background-color: var(--bg1);
+    border: 2px solid var(--accent);
+    color: var(--text);
+}
+
+.status {
+    text-align: center;
+    font-size: 1.2rem;
+}
+.likes-dislikes {
+    width: 100%;
+    align-items: stretch;
+    justify-content: space-between;
+    padding: 0;
+    gap: 1rem;
+}
+.likes-dislikes > div {
+    justify-content: flex-start;
+    align-items: start;
+}
+.quote1 {
+    text-align: center;
+    font-size: 1.2rem;
+}
+.og-comp {
+    gap: 1rem;
+}
+.og-comp > div {
+    gap: 10px;
+}
+.books-box {
+    padding: 1rem 2rem 1rem 2rem;
+}
+@media screen and (max-width: 1000px) {
+    :root {
+        --font-size: 0.95rem;
+        --pad: 1rem;
+    }
+}
+@media screen and (max-width: 880px) {
+    :root {
+        --font-size: 0.85rem;
+    }
+}
+@media screen and (max-width: 780px) {
+    :root {
+        --font-size: 0.8rem;
+        --body-pad: 0; 
+    }
+    .container {
+        width: 95%;
+    }
+}
+@media screen and (max-width: 600px) {
+    :root {
+        --font-size: 0.8rem;
+    }
+}
+@media screen and (max-width: 400px) {
+    
+}
